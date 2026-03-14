@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NLIT — IT Solutions & Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0b1a35;
+      --navy-mid: #122246;
+      --blue: #1a56e8;
+      --blue-light: #3b82f6;
+      --cyan: #00c2ff;
+      --white: #f4f7ff;
+      --grey: #8898b0;
+      --card-bg: #111e38;
+      --border: rgba(255,255,255,0.07);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 5%;
+      background: rgba(11,26,53,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem; font-weight: 800; letter-spacing: -0.04em;
+      color: var(--white);
+    }
+    .logo span { color: var(--cyan); }
+    nav ul {
+      list-style: none; display: flex; gap: 2.2rem; align-items: center;
+    }
+    nav ul li a {
+      font-size: 0.88rem; font-weight: 500; letter-spacing: 0.03em;
+      color: rgba(244,247,255,0.72); text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--blue); color: var(--white) !important;
+      padding: 0.5rem 1.2rem; border-radius: 6px;
+      font-weight: 500 !important; transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--blue-light) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 9rem 5% 5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 40%, rgba(26,86,232,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 15% 70%, rgba(0,194,255,0.09) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(0,194,255,0.1); border: 1px solid rgba(0,194,255,0.3);
+      color: var(--cyan); font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.4rem 1rem; border-radius: 100px;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      font-weight: 800; line-height: 1.08; letter-spacing: -0.03em;
+      max-width: 780px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .hero h1 em { color: var(--cyan); font-style: normal; }
+    .hero p {
+      margin-top: 1.5rem;
+      font-size: 1.1rem; font-weight: 300; line-height: 1.7;
+      color: rgba(244,247,255,0.7); max-width: 520px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-top: 2.5rem;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--blue); color: var(--white);
+      padding: 0.85rem 2rem; border-radius: 8px;
+      font-size: 0.95rem; font-weight: 500;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      padding: 0.85rem 2rem; border-radius: 8px;
+      font-size: 0.95rem; font-weight: 500;
+      text-decoration: none; border: 1px solid rgba(244,247,255,0.2); cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--white); transform: translateY(-2px); }
+
+    /* ── HOT PROMO BANNER ── */
+    .promo-banner {
+      margin: 0 5% 0;
+      background: linear-gradient(135deg, #1a3a6e 0%, #122246 100%);
+      border: 1px solid rgba(0,194,255,0.25);
+      border-radius: 16px; padding: 2rem 2.5rem;
+      display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .promo-tag {
+      background: #e8304a; color: #fff;
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.35rem 0.8rem; border-radius: 4px;
+      white-space: nowrap;
+    }
+    .promo-text { flex: 1; }
+    .promo-text h3 {
+      font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700;
+    }
+    .promo-text p { font-size: 0.88rem; color: rgba(244,247,255,0.65); margin-top: 0.25rem; }
+    .promo-valid {
+      font-size: 0.78rem; color: var(--cyan); font-weight: 500;
+      border: 1px solid rgba(0,194,255,0.3);
+      padding: 0.3rem 0.8rem; border-radius: 100px;
+      white-space: nowrap;
+    }
+    .promo-shop {
+      background: var(--cyan); color: var(--navy);
+      padding: 0.6rem 1.4rem; border-radius: 6px;
+      font-weight: 600; font-size: 0.88rem;
+      text-decoration: none; white-space: nowrap;
+      transition: opacity 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .promo-shop:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 6rem 5%; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700; letter-spacing: -0.02em; line-height: 1.15;
+    }
+    .section-sub {
+      font-size: 1rem; color: rgba(244,247,255,0.62);
+      font-weight: 300; line-height: 1.7;
+      max-width: 520px; margin-top: 0.75rem;
+    }
+    .section-head { margin-bottom: 3rem; }
+
+    /* ── IT EQUIPMENT GRID ── */
+    #it-equipment { background: var(--navy); }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 2rem 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .product-card:hover {
+      border-color: rgba(0,194,255,0.35);
+      transform: translateY(-4px);
+    }
+    .product-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(26,86,232,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1rem;
+    }
+    .product-card h4 {
+      font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 600;
+    }
+    .product-card p {
+      font-size: 0.82rem; color: var(--grey); margin-top: 0.4rem; line-height: 1.5;
+    }
+    .product-link {
+      display: inline-block; margin-top: 1rem;
+      font-size: 0.8rem; color: var(--cyan); font-weight: 500;
+      text-decoration: none; letter-spacing: 0.02em;
+    }
+    .product-link::after { content: ' →'; }
+    .product-link:hover { text-decoration: underline; }
+
+    /* ── SOFTWARE SOLUTIONS ── */
+    #software { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%); }
+    .software-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem; margin-bottom: 2rem;
+    }
+    .software-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.6rem;
+      display: flex; flex-direction: column; gap: 0.6rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .software-card:hover {
+      border-color: rgba(26,86,232,0.45);
+      transform: translateY(-3px);
+    }
+    .software-card .pill {
+      display: inline-block;
+      background: rgba(26,86,232,0.15);
+      color: var(--blue-light);
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.05em;
+      padding: 0.2rem 0.65rem; border-radius: 100px;
+      text-transform: uppercase; width: fit-content;
+    }
+    .software-card h4 {
+      font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 600;
+    }
+    .software-card a {
+      font-size: 0.8rem; color: var(--cyan); text-decoration: none; font-weight: 500;
+      margin-top: auto;
+    }
+    .software-card a:hover { text-decoration: underline; }
+
+    .solutions-promo {
+      background: linear-gradient(135deg, rgba(26,86,232,0.15), rgba(0,194,255,0.08));
+      border: 1px solid rgba(0,194,255,0.2);
+      border-radius: 12px; padding: 2rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .solutions-promo h4 {
+      font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700;
+    }
+    .solutions-promo p { font-size: 0.85rem; color: rgba(244,247,255,0.6); margin-top: 0.3rem; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--navy); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.8rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .service-card:hover {
+      border-color: rgba(0,194,255,0.35);
+      transform: translateY(-3px);
+    }
+    .service-number {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem; font-weight: 800;
+      color: rgba(0,194,255,0.2); line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+    .service-card h4 {
+      font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 600;
+    }
+    .service-card p {
+      font-size: 0.83rem; color: var(--grey); margin-top: 0.5rem; line-height: 1.6;
+    }
+    .warranty-links { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 1rem; }
+    .warranty-link {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.5rem 0.8rem;
+      font-size: 0.82rem; color: rgba(244,247,255,0.75);
+      text-decoration: none; font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+    .warranty-link:hover { background: rgba(0,194,255,0.1); color: var(--cyan); }
+    .warranty-link span { font-size: 0.75rem; opacity: 0.5; }
+
+    /* ── ABOUT / GET TO KNOW US ── */
+    #about { background: linear-gradient(180deg, var(--navy-mid) 0%, var(--navy) 100%); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start;
+    }
+    @media (max-width: 700px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .about-card:hover { border-color: rgba(0,194,255,0.25); transform: translateY(-3px); }
+    .about-card h4 {
+      font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .about-card p { font-size: 0.85rem; color: rgba(244,247,255,0.62); line-height: 1.7; }
+    .about-card a {
+      display: inline-block; margin-top: 1rem;
+      font-size: 0.82rem; color: var(--cyan); font-weight: 500; text-decoration: none;
+    }
+    .about-card a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #07111f;
+      border-top: 1px solid var(--border);
+      padding: 3rem 5%;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; flex-wrap: wrap;
+    }
+    @media (max-width: 800px) {
+      footer { grid-template-columns: 1fr 1fr; }
+    }
+    .footer-brand .logo { font-size: 1.3rem; margin-bottom: 0.8rem; display: block; }
+    .footer-brand p { font-size: 0.82rem; color: var(--grey); line-height: 1.7; max-width: 240px; }
+    .footer-col h5 {
+      font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(244,247,255,0.4); margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul li a {
+      font-size: 0.85rem; color: rgba(244,247,255,0.65); text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-bottom {
+      background: #07111f;
+      border-top: 1px solid var(--border);
+      padding: 1.2rem 5%;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.78rem; color: var(--grey); }
+    .footer-emails { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-emails a { font-size: 0.78rem; color: var(--cyan); text-decoration: none; }
+    .footer-emails a:hover { text-decoration: underline; }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      height: 1px; background: var(--border);
+      margin: 0 5%;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE NAV ── */
+    @media (max-width: 720px) {
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">NL<span>IT</span></div>
+    <ul>
+      <li><a href="#it-equipment">IT Equipment</a></li>
+      <li><a href="#software">Software</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="mailto:support@nlit.com.my" class="nav-cta">Get Support</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge">🇲🇾 Trusted IT Partner in Malaysia</div>
+    <h1>Smart <em>IT Solutions</em><br/>Built for Business</h1>
+    <p>From hardware to enterprise software — NLIT delivers end-to-end technology solutions with dedicated local support.</p>
+    <div class="hero-actions">
+      <a href="#it-equipment" class="btn-primary">Explore Products</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </header>
+
+  <!-- WHAT'S HOT PROMO BANNER -->
+  <div class="promo-banner reveal">
+    <div class="promo-tag">🔥 What's Hot</div>
+    <div class="promo-text">
+      <h3>Dell OptiPlex 7020 — Limited Time Bundle</h3>
+      <p>Core i7 + 16GB RAM + 512GB SSD · Free delivery for orders above RM3,000</p>
+    </div>
+    <div class="promo-valid">Valid until 31 Mar 2025</div>
+    <a href="https://nlitretail.com.my/" target="_blank" class="promo-shop">Shop Now</a>
+  </div>
+
+  <div style="height: 5rem;"></div>
+
+  <!-- IT EQUIPMENT -->
+  <section id="it-equipment">
+    <div class="section-head reveal">
+      <div class="section-label">IT Equipment</div>
+      <h2 class="section-title">Top Brands, Ready to Deploy</h2>
+      <p class="section-sub">Quality hardware sourced from the world's leading manufacturers, available in our online store.</p>
+    </div>
+    <div class="product-grid">
+      <div class="product-card reveal">
+        <div class="product-icon">💻</div>
+        <h4>Laptops & Notebooks</h4>
+        <p>Business-grade portables from HP, Lenovo, Dell & more</p>
+        <a href="https://nlitretail.com.my/" target="_blank" class="product-link">Browse Store</a>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon">🖥️</div>
+        <h4>Desktop Computers</h4>
+        <p>Workstations and all-in-ones for every office need</p>
+        <a href="https://nlitretail.com.my/" target="_blank" class="product-link">Browse Store</a>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon">🖨️</div>
+        <h4>Printers & Scanners</h4>
+        <p>Laser, inkjet and multifunction devices for high-volume environments</p>
+        <a href="https://nlitretail.com.my/" target="_blank" class="product-link">Browse Store</a>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon">🌐</div>
+        <h4>Networking</h4>
+        <p>Switches, routers, access points and structured cabling</p>
+        <a href="https://nlitretail.com.my/" target="_blank" class="product-link">Browse Store</a>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon">🗄️</div>
+        <h4>Servers & Storage</h4>
+        <p>NAS, SAN and rack servers for SMEs and enterprises</p>
+        <a href="https://nlitretail.com.my/" target="_blank" class="product-link">Browse Store</a>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon">🖱️</div>
+        <h4>Peripherals & Accessories</h4>
+        <p>Monitors, keyboards, docks, cables and much more</p>
+        <a href="https://nlitretail.com.my/" target="_blank" class="product-link">Browse Store</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- SOFTWARE SOLUTIONS -->
+  <section id="software">
+    <div class="section-head reveal">
+      <div class="section-label">Software Solutions</div>
+      <h2 class="section-title">Enterprise Software Made Simple</h2>
+      <p class="section-sub">We're authorised partners for the platforms your business runs on — with local implementation and ongoing support.</p>
+    </div>
+    <div class="software-grid">
+      <div class="software-card reveal">
+        <div class="pill">ERP</div>
+        <h4>Sage 300</h4>
+        <p style="font-size:0.83rem;color:var(--grey);line-height:1.6;">Full-featured ERP for mid-market businesses — finance, operations, distribution.</p>
+        <a href="https://www.sage.com/en-my/products/sage-300/" target="_blank">Learn more ↗</a>
+      </div>
+      <div class="software-card reveal">
+        <div class="pill">HR & Payroll</div>
+        <h4>Peresoft</h4>
+        <p style="font-size:0.83rem;color:var(--grey);line-height:1.6;">Payroll, HR and leave management software built for Malaysian compliance.</p>
+        <a href="https://peresoft.co.za/" target="_blank">Learn more ↗</a>
+      </div>
+      <div class="software-card reveal">
+        <div class="pill">HR Management</div>
+        <h4>Norming Resource Manager</h4>
+        <p style="font-size:0.83rem;color:var(--grey);line-height:1.6;">Comprehensive workforce and resource planning platform.</p>
+        <a href="https://www.norming.com/" target="_blank">Learn more ↗</a>
+      </div>
+      <div class="software-card reveal">
+        <div class="pill">Field Service</div>
+        <h4>Pacific Tech Solutions</h4>
+        <p style="font-size:0.83rem;color:var(--grey);line-height:1.6;">Service management and field operations software.</p>
+        <a href="https://www.pacifictechsol.com/" target="_blank">Learn more ↗</a>
+      </div>
+      <div class="software-card reveal">
+        <div class="pill">Add-ons</div>
+        <h4>Orchid Systems</h4>
+        <p style="font-size:0.83rem;color:var(--grey);line-height:1.6;">Sage 300 add-on modules to extend your ERP capabilities.</p>
+        <a href="https://www.orchid.systems/" target="_blank">Learn more ↗</a>
+      </div>
+      <div class="software-card reveal">
+        <div class="pill">No-Code / BI</div>
+        <h4>NoCode — ReportNow</h4>
+        <p style="font-size:0.83rem;color:var(--grey);line-height:1.6;">Build reports and dashboards without writing a single line of code.</p>
+        <a href="https://www.isl.com.hk/en/mobility.htm" target="_blank">Learn more ↗</a>
+      </div>
+    </div>
+
+    <!-- Solutions you should not miss promo -->
+    <div class="solutions-promo reveal">
+      <div>
+        <h4>🌟 Solutions You Should Not Miss</h4>
+        <p>Stay updated with the latest software releases, new features and special promotions from our partners.</p>
+      </div>
+      <a href="mailto:support@nlit.com.my" class="btn-primary" style="font-size:0.88rem;">Get in Touch</a>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-head reveal">
+      <div class="section-label">Services</div>
+      <h2 class="section-title">Support That Goes the Distance</h2>
+      <p class="section-sub">From warranty checks to on-site assistance — we keep your technology running.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-number">01</div>
+        <h4>Warranty Check</h4>
+        <p>Quickly verify your device's warranty status directly with the manufacturer.</p>
+        <div class="warranty-links">
+          <a href="https://support.hp.com/my-en/check-warranty" target="_blank" class="warranty-link">HP Warranty <span>↗</span></a>
+          <a href="https://pcsupport.lenovo.com/my/en/warranty-lookup#/" target="_blank" class="warranty-link">Lenovo Warranty <span>↗</span></a>
+          <a href="https://www.dell.com/support/contractservices/en-my" target="_blank" class="warranty-link">Dell Warranty <span>↗</span></a>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-number">02</div>
+        <h4>RMA Request</h4>
+        <p>Submit a return merchandise authorisation request. Our team will issue a ticket and keep you updated every step of the way.</p>
+        <a href="mailto:tech@nlit.com.my" class="btn-outline" style="margin-top:1.2rem;font-size:0.83rem;display:inline-block;">Email tech@nlit.com.my</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-number">03</div>
+        <h4>Request for Services</h4>
+        <p>Need on-site support, maintenance or consulting? Send a request and track your job progress online.</p>
+        <a href="mailto:support@nlit.com.my" class="btn-outline" style="margin-top:1.2rem;font-size:0.83rem;display:inline-block;">Email support@nlit.com.my</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ABOUT / GET TO KNOW US -->
+  <section id="about">
+    <div class="section-head reveal">
+      <div class="section-label">Get to Know Us</div>
+      <h2 class="section-title">More Than an IT Reseller</h2>
+      <p class="section-sub">A team of technology professionals committed to helping Malaysian businesses thrive.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <h4>About Us</h4>
+        <p>NLIT is a Malaysia-based technology company providing IT equipment, enterprise software and managed services to businesses of all sizes. With years of industry experience and strong partner relationships, we deliver solutions that work.</p>
+        <a href="#about">Read our story →</a>
+      </div>
+      <div class="about-card reveal">
+        <h4>Careers</h4>
+        <p>We're always looking for passionate people who love technology and customer success. Explore opportunities to grow your career with us.</p>
+        <a href="mailto:hr@nlit.com.my">Send your CV to hr@nlit.com.my →</a>
+      </div>
+      <div class="about-card reveal">
+        <h4>Contact Us</h4>
+        <p>Have a question or need a quote? Reach out to our team. We're based in Malaysia and ready to assist.</p>
+        <a href="https://maps.google.com" target="_blank">Find us on Google Maps →</a>
+      </div>
+      <div class="about-card reveal">
+        <h4>CSR Initiatives</h4>
+        <p>We believe in giving back to the community. Follow our corporate social responsibility activities and community programmes.</p>
+        <a href="#about">See our CSR news →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">
+      <span class="logo">NL<span>IT</span></span>
+      <p>Your trusted IT partner in Malaysia — hardware, software and services under one roof.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Products</h5>
+      <ul>
+        <li><a href="https://nlitretail.com.my/" target="_blank">Webstore</a></li>
+        <li><a href="#it-equipment">IT Equipment</a></li>
+        <li><a href="#software">Software</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Warranty Check</a></li>
+        <li><a href="mailto:tech@nlit.com.my">RMA Request</a></li>
+        <li><a href="mailto:support@nlit.com.my">Request Support</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="mailto:hr@nlit.com.my">Careers</a></li>
+        <li><a href="#about">Contact Us</a></li>
+        <li><a href="#about">CSR</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2025 NLIT. All rights reserved.</p>
+    <div class="footer-emails">
+      <a href="mailto:tech@nlit.com.my">tech@nlit.com.my</a>
+      <a href="mailto:support@nlit.com.my">support@nlit.com.my</a>
+      <a href="mailto:hr@nlit.com.my">hr@nlit.com.my</a>
+    </div>
+  </div>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
